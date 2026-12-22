@@ -26,15 +26,18 @@
             <div id="inputPlayer3">
                 <input class="playerNameInput" type="text" placeholder="Speler 3">
                 <button id="unlockPlayer3" class="join" type="submit">Speel mee!</button>
-                </a>            
             </div>
             <div id="inputPlayer4">
                 <input class="playerNameInput" type="text" placeholder="Speler 4">
                 <button id="unlockPlayer4" class="join" type="submit">Speel mee!</button>
-                </a>
+            </div>
+            <div id="inputPlayer5">
+                <input class="playerNameInput" type="text" placeholder="Speler 5">
+                <button id="unlockPlayer5" class="join" type="submit">Speel mee!</button>
             </div>
             <button id="addPlayer3" class="add-player-button">Derde speler toevoegen</button>
             <button id="addPlayer4" class="add-player-button">Vierde speler toevoegen</button>
+            <button id="addPlayer5" class="add-player-button">Vijfde speler toevoegen</button>
             <button id="showInputContainer" class="add-player-button">Invoervelden tonen</button>
             <button id="hideInputContainer" class="add-player-button">Invoervelden verbergen</button>
         </section>
@@ -104,6 +107,23 @@
                     </div>
                     <div class="button-container">
                         <button class="button bonus" id="plus500Player4" disabled>&#128081;</button>
+                    </div>
+                </div>
+
+                <div id="columnPlayer5" class="player-container">
+                    <h3 class="headerPlayer disabled">Speler 5</h3>
+                    <p class="namePlayer disabled">geen speler</p>
+                    <input type="number" class="scorePlayer score-fontsize-2players" value=0 readonly="true" disabled>
+                    <div class="button-container">
+                        <button class="button plus100" id="plus100Player5" disabled>+ 100</button>
+                        <button class="button min100" id="min100Player5" disabled>- 100</button>
+                    </div>
+                    <div class="button-container">
+                        <button class="button plus1000" id="plus1000Player5" disabled>+ 1000</button>
+                        <button class="button min1000" id="min1000Player5" disabled>- 1000</button>
+                    </div>
+                    <div class="button-container">
+                        <button class="button bonus" id="plus500Player5" disabled>&#128081;</button>
                     </div>
                 </div>
             </div>

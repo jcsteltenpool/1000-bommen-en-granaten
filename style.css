@@ -76,6 +76,14 @@ button {
     font-size: clamp(0.8rem, 3.5vw, 1rem);
 }
 
+.heading-fontsize-5players {
+    font-size: clamp(0.7rem, 3vw, 0.95rem);
+}
+
+.score-fontsize-5players {
+    font-size: min(4.5vw, 1.8rem);
+}
+
 .score-fontsize-2players {
     font-size: 2rem;
 }
@@ -359,6 +367,47 @@ input[type=number] {
     #resetButton {
         background: linear-gradient(-45deg, rgb(114, 114, 114), rgb(150, 150, 150) 25%, rgb(114, 114, 114));
     }
+}
+
+/* 5 players: wider board, equal columns, smaller buttons */
+.scoreboard-container.five-players {
+    max-width: 48rem;
+    width: 100%;
+}
+
+.five-players .score-grid {
+    grid-auto-columns: minmax(0, 1fr);
+}
+
+.five-players .button-container {
+    padding: 0.5rem 0.2rem;
+}
+
+.five-players .button {
+    margin: 2px;
+    padding: 8px 4px;
+    font-size: clamp(0.65rem, 2.4vw, 0.95rem);
+}
+
+.five-players .plus100,
+.five-players .min100,
+.five-players .plus1000,
+.five-players .min1000 {
+    min-width: 0;
+    width: calc(50% - 4px);
+}
+
+.five-players .bonus {
+    width: calc(100% - 4px);
+}
+
+.five-players .scorePlayer {
+    padding: 0.8rem 0.2rem;
+}
+
+.five-players h3,
+.five-players p {
+    padding: 0.8rem 0.2rem;
 }
 
 /* Footer */
