@@ -1,52 +1,26 @@
 document.addEventListener("DOMContentLoaded", () => {
 
+const MAX_PLAYERS = 5;
+
 // Colors
-const black = ("rgb(000, 000, 000)");
-const white = ("rgb(255, 255, 255");
 const lightBlue = "radial-gradient(rgb(135, 206, 250), transparent 60%)";
 const red = "radial-gradient(rgb(255, 0, 0), transparent 60%)";
 const gold = "radial-gradient(rgb(255, 215, 0), transparent 60%)";
 
+const pirateNames = ["Zwartbaard", "Piet", "Aadje", "Sparrow", "Haddock"];
+const newButtonTexts = ["Aaarghh!", "Yo ho ho!", "Enteren!", "Ahoy!"];
+
+function randomFrom(list) {
+    return list[Math.floor(Math.random() * list.length)];
+}
+
 // Unlock players
-const unlockPlayer1 = document.querySelector("#unlockPlayer1");
-const unlockPlayer2 = document.querySelector("#unlockPlayer2");
-const unlockPlayer3 = document.querySelector("#unlockPlayer3");
-const unlockPlayer4 = document.querySelector("#unlockPlayer4");
-
-unlockPlayer1.addEventListener('click', function() {
-    unlockPlayer(0);
-    buttonTextChange(0);
-});
-unlockPlayer2.addEventListener('click', function() {
-    unlockPlayer(1);
-    buttonTextChange(1);
-});
-unlockPlayer3.addEventListener('click', function() {
-    unlockPlayer(2);    
-    buttonTextChange(2);
-});
-unlockPlayer4.addEventListener('click', function() {
-    unlockPlayer(3);
-    buttonTextChange(3);
-});
-
-let pirateNames = ["Zwartbaard", "Piet", "Aadje", "Sparrow", "Haddock"];
-
-function giveRandomName() {
-    let randomPirateName = Math.floor(Math.random() * pirateNames.length);
-    return pirateNames[randomPirateName];
-};
-
 function unlockPlayer(i) {
     // (Re)name a player
-    let namePlayer = document.getElementsByClassName("namePlayer")[i];
-    let playerNameInput = document.getElementsByClassName("playerNameInput")[i].value;
-    if (playerNameInput === "") {
-        namePlayer.innerHTML = giveRandomName();
-    } else {
-        namePlayer.innerHTML = playerNameInput;
-    };
-    
+    const namePlayer = document.getElementsByClassName("namePlayer")[i];
+    const playerNameInput = document.getElementsByClassName("playerNameInput")[i].value;
+    namePlayer.textContent = playerNameInput === "" ? randomFrom(pirateNames) : playerNameInput;
+
     namePlayer.classList.remove("disabled");
     namePlayer.classList.add("bounceIn");
     setTimeout(() => {
@@ -54,242 +28,129 @@ function unlockPlayer(i) {
     }, 2500);
 
     // Enable column and buttons
-    let headerPlayer = document.getElementsByClassName("headerPlayer")[i];
+    const headerPlayer = document.getElementsByClassName("headerPlayer")[i];
     headerPlayer.classList.replace("disabled", "enabled");
 
-    let scorePlayer = document.getElementsByClassName("scorePlayer")[i];
-    scorePlayer.style.background = lightBlue ;
+    const scorePlayer = document.getElementsByClassName("scorePlayer")[i];
+    scorePlayer.style.background = lightBlue;
     scorePlayer.classList.replace("disabled", "enabled");
-    
-    let plus100 = document.getElementsByClassName("plus100")[i];
-    let min100 = document.getElementsByClassName("min100")[i];
-    let plus1000 = document.getElementsByClassName("plus1000")[i];
-    let min1000 = document.getElementsByClassName("min1000")[i];
-    let bonus = document.getElementsByClassName("bonus")[i];
-    const allButtons = [scorePlayer, plus100, min100, plus1000, min1000, bonus];
+
+    const column = document.getElementById(`columnPlayer${i + 1}`);
+    const allButtons = [scorePlayer, ...column.querySelectorAll(".button")];
     allButtons.forEach((button) => {
         button.removeAttribute('disabled');
         button.classList.add('enabled');
     });
-};
 
-let newButtonTexts = ["Aaarghh!", "Yo ho ho!", "Enteren!", "Ahoy!"];
-
-function textSelector() {
-    let randomText = Math.floor(Math.random() * newButtonTexts.length);
-    return newButtonTexts[randomText];
-};
-
-function buttonTextChange(i) {
-    let joinedPlayer = document.getElementsByClassName("join")[i];
-    joinedPlayer.innerHTML = textSelector();
-};
+    document.getElementsByClassName("join")[i].textContent = randomFrom(newButtonTexts);
+}
 
 // Change score
-// Player 1
-const plus100Player1 = document.querySelector("#plus100Player1");
-const min100Player1 = document.querySelector("#min100Player1");
-const plus1000Player1 = document.querySelector("#plus1000Player1");
-const min1000Player1 = document.querySelector("#min1000Player1");
-const plusBonusPlayer1 = document.querySelector("#plus500Player1");
-
-plus100Player1.addEventListener('click', function() {
-    changeScore(0, 100);
-});
-min100Player1.addEventListener('click', function() {
-    changeScore(0, -100);
-});
-plus1000Player1.addEventListener('click', function() {
-    changeScore(0, 1000);
-});
-min1000Player1.addEventListener('click', function() {
-    changeScore(0, -1000);
-});
-plusBonusPlayer1.addEventListener('click', function() {
-    changeScore(0, 500);
-});
-
-// Player 2
-const plus100Player2 = document.querySelector("#plus100Player2");
-const min100Player2 = document.querySelector("#min100Player2");
-const plus1000Player2 = document.querySelector("#plus1000Player2");
-const min1000Player2 = document.querySelector("#min1000Player2");
-const plusBonusPlayer2 = document.querySelector("#plus500Player2");
-
-plus100Player2.addEventListener('click', function() {
-    changeScore(1, 100);
-});
-min100Player2.addEventListener('click', function() {
-    changeScore(1, -100);
-});
-plus1000Player2.addEventListener('click', function() {
-    changeScore(1, 1000);
-});
-min1000Player2.addEventListener('click', function() {
-    changeScore(1, -1000);
-});
-plusBonusPlayer2.addEventListener('click', function() {
-    changeScore(1, 500);
-});
-
-// Player 3
-const plus100Player3 = document.querySelector("#plus100Player3");
-const min100Player3 = document.querySelector("#min100Player3");
-const plus1000Player3 = document.querySelector("#plus1000Player3");
-const min1000Player3 = document.querySelector("#min1000Player3");
-const plusBonusPlayer3 = document.querySelector("#plus500Player3");
-
-plus100Player3.addEventListener('click', function() {
-    changeScore(2, 100);
-});
-min100Player3.addEventListener('click', function() {
-    changeScore(2, -100);
-});
-plus1000Player3.addEventListener('click', function() {
-    changeScore(2, 1000);
-});
-min1000Player3.addEventListener('click', function() {
-    changeScore(2, -1000);
-});
-plusBonusPlayer3.addEventListener('click', function() {
-    changeScore(2, 500);
-});
-
-// Player 4
-const plus100Player4 = document.querySelector("#plus100Player4");
-const min100Player4 = document.querySelector("#min100Player4");
-const plus1000Player4 = document.querySelector("#plus1000Player4");
-const min1000Player4 = document.querySelector("#min1000Player4");
-const plusBonusPlayer4 = document.querySelector("#plus500Player4");
-
-plus100Player4.addEventListener('click', function() {
-    changeScore(3, 100);
-});
-min100Player4.addEventListener('click', function() {
-    changeScore(3, -100);
-});
-plus1000Player4.addEventListener('click', function() {
-    changeScore(3, 1000);
-});
-min1000Player4.addEventListener('click', function() {
-    changeScore(3, -1000);
-});
-plusBonusPlayer4.addEventListener('click', function() {
-    changeScore(3, 500);
-});
+const resetButton = document.querySelector("#resetButton");
 
 function changeScore(i, n) {
     resetButton.removeAttribute("disabled");
-    let scorePlayer = document.getElementsByClassName("scorePlayer")[i];
-    let currentScore = scorePlayer.valueAsNumber;
-    let updatedScore = currentScore + n;
+    const scorePlayer = document.getElementsByClassName("scorePlayer")[i];
+    const updatedScore = scorePlayer.valueAsNumber + n;
     scorePlayer.value = updatedScore;
 
     if (updatedScore >= 6000) {
         scorePlayer.style.background = gold;
-    } else if (updatedScore >= 0 && updatedScore < 6000) {
+    } else if (updatedScore >= 0) {
         scorePlayer.style.background = lightBlue;
-    } else if (updatedScore < 0) {
+    } else {
         scorePlayer.style.background = red;
-    };
+    }
 }
- 
-// Reset button
-const resetButton = document.querySelector("#resetButton");
-resetButton.addEventListener('click', resetGame);
 
-function resetGame() {
-    let allPlayers = document.querySelectorAll(".scorePlayer");
-    allPlayers.forEach((scorePlayer) => {
+const scoreButtons = [["plus100", 100], ["min100", -100], ["plus1000", 1000], ["min1000", -1000], ["plus500", 500]];
+
+for (let i = 0; i < MAX_PLAYERS; i++) {
+    const p = i + 1;
+    document.getElementById(`unlockPlayer${p}`).addEventListener('click', () => unlockPlayer(i));
+    scoreButtons.forEach(([prefix, amount]) => {
+        document.getElementById(`${prefix}Player${p}`).addEventListener('click', () => changeScore(i, amount));
+    });
+}
+
+// Reset button
+resetButton.addEventListener('click', () => {
+    document.querySelectorAll(".scorePlayer").forEach((scorePlayer) => {
         if (!scorePlayer.disabled) {
             scorePlayer.value = 0;
             scorePlayer.style.background = lightBlue;
-        };
+        }
     });
     resetButton.setAttribute('disabled', true);
-};
+});
 
-// Hide & reveal column 3 and 4
-let inputPlayer1 = document.getElementById("inputPlayer1");
-let inputPlayer2 = document.getElementById("inputPlayer2");
-let inputPlayer3 = document.getElementById("inputPlayer3");
-let inputPlayer4 = document.getElementById("inputPlayer4");
+// Hide & reveal columns 3, 4 and 5
+const inputs = [];
+const columns = [];
+for (let p = 1; p <= MAX_PLAYERS; p++) {
+    inputs.push(document.getElementById(`inputPlayer${p}`));
+    columns.push(document.getElementById(`columnPlayer${p}`));
+}
+const addButtons = { 3: "addPlayer3", 4: "addPlayer4", 5: "addPlayer5" };
+Object.keys(addButtons).forEach((k) => addButtons[k] = document.getElementById(addButtons[k]));
 
-let columnPlayer3 = document.getElementById("columnPlayer3");
-let columnPlayer4 = document.getElementById("columnPlayer4");
+const scoreboard = document.querySelector(".scoreboard-container");
+const scoreInputs = document.querySelectorAll("input.scorePlayer");
+const h3 = document.querySelectorAll("h3");
+const p = document.querySelectorAll("p");
 
-let addPlayer3 = document.getElementById("addPlayer3");
-let addPlayer4 = document.getElementById("addPlayer4");
+const showInputContainer = document.getElementById("showInputContainer");
+const hideInputContainer = document.getElementById("hideInputContainer");
 
-let scorePlayer = document.querySelectorAll("input.scorePlayer");
-let h3 = document.querySelectorAll("h3");
-let p = document.querySelectorAll("p");
-
-let showInputContainer = document.getElementById("showInputContainer");
-let hideInputContainer = document.getElementById("hideInputContainer")
+let playerCount = 2;
 
 // Starting point
-inputPlayer3.hidden = true;
-columnPlayer3.hidden = true;
-inputPlayer4.hidden = true;
-columnPlayer4.hidden = true;
-
-addPlayer4.hidden = true;
+for (let n = 3; n <= MAX_PLAYERS; n++) {
+    inputs[n - 1].hidden = true;
+    columns[n - 1].hidden = true;
+    if (n > 3) addButtons[n].hidden = true;
+}
 showInputContainer.hidden = true;
 hideInputContainer.hidden = true;
 
-function revealPlayer3() {
-    inputPlayer3.hidden = false;
-    columnPlayer3.hidden = false;
-    addPlayer3.hidden = true;
-    addPlayer4.hidden = false;
-    h3.forEach((el) => {
-        el.classList.add("heading-fontsize-3players");
+function setSizeClasses(count) {
+    const sizes = [2, 3, 4, 5];
+    sizes.forEach((s) => {
+        scoreInputs.forEach((el) => el.classList.remove(`score-fontsize-${s}players`));
+        h3.forEach((el) => el.classList.remove(`heading-fontsize-${s}players`));
+        p.forEach((el) => el.classList.remove(`heading-fontsize-${s}players`));
     });
-    scorePlayer.forEach((score) => {
-        score.classList.replace("score-fontsize-2players", "score-fontsize-3players");
-    });
-};
+    scoreInputs.forEach((el) => el.classList.add(`score-fontsize-${count}players`));
+    if (count >= 3) h3.forEach((el) => el.classList.add(`heading-fontsize-${count}players`));
+    if (count >= 4) p.forEach((el) => el.classList.add(`heading-fontsize-${count}players`));
+    scoreboard.classList.toggle("five-players", count === 5);
+}
 
-function revealPlayer4() {
-    inputPlayer4.hidden = false;
-    columnPlayer4.hidden = false;
-    addPlayer4.hidden = true;
-    hideInputContainer.hidden = false;
-    h3.forEach((el) => {
-        el.classList.replace("heading-fontsize-3players", "heading-fontsize-4players");
-    });
-    p.forEach((el) => {
-        el.classList.add("heading-fontsize-4players");
-    });
-    scorePlayer.forEach((score) => {
-        score.classList.replace("score-fontsize-3players", "score-fontsize-4players");
-    });
-};
+function revealPlayer(n) {
+    inputs[n - 1].hidden = false;
+    columns[n - 1].hidden = false;
+    addButtons[n].hidden = true;
+    if (n < MAX_PLAYERS) addButtons[n + 1].hidden = false;
+    // From 4 players on, offer to hide the name inputs
+    if (n >= 4 && showInputContainer.hidden) hideInputContainer.hidden = false;
+    playerCount = n;
+    setSizeClasses(n);
+}
 
-addPlayer3.addEventListener('click', revealPlayer3);
-addPlayer4.addEventListener('click', revealPlayer4);
+for (let n = 3; n <= MAX_PLAYERS; n++) {
+    addButtons[n].addEventListener('click', () => revealPlayer(n));
+}
 
 // Hide & show all inputs
-showInputContainer.addEventListener('click', showAllInputs);
-hideInputContainer.addEventListener('click', hideAllInputs);
-
-function hideAllInputs() {
-    inputPlayer1.hidden = true;
-    inputPlayer2.hidden = true;
-    inputPlayer3.hidden = true;
-    inputPlayer4.hidden = true;
-    showInputContainer.hidden = false;
-    hideInputContainer.hidden = true;
+function setInputsHidden(hidden) {
+    for (let n = 1; n <= playerCount; n++) inputs[n - 1].hidden = hidden;
+    // Keep the "add player" button for the next player hidden together with the inputs
+    if (playerCount < MAX_PLAYERS) addButtons[playerCount + 1].hidden = hidden;
+    showInputContainer.hidden = !hidden;
+    hideInputContainer.hidden = hidden;
 }
 
-function showAllInputs() {
-    inputPlayer1.hidden = false;
-    inputPlayer2.hidden = false;
-    inputPlayer3.hidden = false;
-    inputPlayer4.hidden = false;
-    showInputContainer.hidden = true;
-    hideInputContainer.hidden = false;
-}
+showInputContainer.addEventListener('click', () => setInputsHidden(false));
+hideInputContainer.addEventListener('click', () => setInputsHidden(true));
 
 });
